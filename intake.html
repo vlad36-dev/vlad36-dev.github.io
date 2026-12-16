@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee4">
+  <title>Разбор заявок · Влад</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/enter.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./intake.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./index.html" aria-label="Влад, на главную">ВЛАД<span>.</span></a>
+    <nav aria-label="Навигация"><a href="./index.html#work"><span aria-hidden="true">←</span> Все работы</a></nav>
+  </header>
+  <main class="frame case-page" id="main">
+    <header class="case-header">
+      <p class="project-type">Личный проект</p>
+      <h1>Разбор заявок<span>.</span></h1>
+      <p>Помощник сервисного центра. Разбирает сообщения из CSV и готовит черновик ответа, который можно поправить перед отправкой.</p>
+    </header>
+
+    <noscript>Для работы демо нужен JavaScript.</noscript>
+    <div class="intake-desk">
+      <section class="inbox" aria-labelledby="inbox-title">
+        <div class="desk-heading">
+          <h2 id="inbox-title">Входящие</h2>
+          <button class="utility-button" id="load-examples" type="button">Загрузить пример</button>
+        </div>
+        <div class="inbox-import">
+          <label for="upload-csv">Импорт CSV <span class="project-type">· столбец message</span></label>
+          <input type="file" id="upload-csv" accept=".csv,text/csv" aria-describedby="import-help">
+          <p class="project-type" id="import-help">До 50 строк и 200 КБ. Для демо используй вымышленные данные.</p>
+        </div>
+        <div class="ticket-list" id="ticket-list" role="group" aria-label="Сообщения"></div>
+      </section>
+
+      <section class="ticket" aria-labelledby="ticket-title">
+        <div class="desk-heading">
+          <h2 id="ticket-title">Заявка</h2>
+          <span class="result-source" id="result-source"></span>
+        </div>
+        <p class="ticket-status" id="status" role="status">Загружаем пример…</p>
+        <div id="ticket-content" hidden>
+          <blockquote class="ticket-message" id="ticket-message"></blockquote>
+          <button class="utility-button" id="analyze" type="button" hidden>Разобрать с ИИ</button>
+          <div id="result" hidden>
+            <h3>Суть заявки</h3>
+            <p id="ticket-summary"></p>
+            <div id="priority" hidden>
+              <h3>Что важно</h3>
+              <p id="ticket-priority" class="intake-priority"></p>
+            </div>
+            <h3>Что уточнить</h3>
+            <ul id="ticket-questions"></ul>
+            <label class="draft-label" for="ticket-draft">Черновик ответа</label>
+            <textarea id="ticket-draft" rows="5" maxlength="3000"></textarea>
+            <button class="utility-button" id="copy-draft" type="button">Скопировать ответ</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee4">
+  <meta name="description" content="Как ИИ превращает сообщение клиента в понятную заявку и черновик ответа для сервисного центра.">
+  <title>ИИ-помощник для заявок · Влад</title>
+  <link rel="icon" href="./assets/enter.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./index.html" aria-label="Влад, на главную">ВЛАД<span>.</span></a>
+    <nav aria-label="Навигация"><a href="./index.html#work"><span aria-hidden="true">←</span> Все работы</a></nav>
+  </header>
+
+  <main class="frame case-page" id="main">
+    <header class="case-header">
+      <p class="project-type">Личный проект · прототип</p>
+      <h1>ИИ‑помощник для заявок<span>.</span></h1>
+      <p>Для сервисного центра важно понять и саму поломку, и то, что волнует клиента. Я сделал прототип, который выделяет эти детали в сообщении и помогает подготовить ответ.</p>
+    </header>
+
+    <section class="case-story" aria-label="Пример разбора заявки">
+      <div class="case-story-input">
+        <h2>Пишет клиент</h2>
+        <blockquote>«После обновления компьютер зависает на логотипе. Там рабочие файлы, их нельзя потерять».</blockquote>
+        <p>Пример на вымышленной заявке</p>
+      </div>
+      <div class="case-story-output">
+        <h2>Карточка для сотрудника</h2>
+        <dl>
+          <div>
+            <dt>Что случилось</dt>
+            <dd>Компьютер перестал загружаться после обновления.</dd>
+          </div>
+          <div>
+            <dt>Что важно</dt>
+            <dd class="intake-priority">Сохранить рабочие файлы.</dd>
+          </div>
+          <div>
+            <dt>Что уточнить</dt>
+            <dd>Какая операционная система? Есть ли резервная копия файлов?</dd>
+          </div>
+        </dl>
+        <h3>Черновик ответа</h3>
+        <blockquote>«Здравствуйте! Понимаю, как важно сохранить рабочие файлы. Подскажите, какая у вас операционная система и есть ли резервная копия файлов?»</blockquote>
+      </div>
+    </section>
+
+    <section class="intake-case-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Что я сделал</h2>
+      <p>Добавил загрузку сообщений из таблицы и подключил нейросеть через API. Задал формат ответа, чтобы у каждой заявки были одни и те же поля. Если клиент не назвал особых условий, поле с приоритетом остаётся пустым.</p>
+      <p>Программа проверяет формат ответа и показывает черновик сотруднику. Он может поправить его перед отправкой. Само приложение клиенту не пишет.</p>
+    </section>
+  </main>
+  <footer class="case-footer frame">
+    <a class="project-action" href="./index.html#work"><span aria-hidden="true">←</span> Все работы</a>
+    <a class="contact-link" href="https://kwork.ru/user/vlad_6423">Написать на Kwork <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
